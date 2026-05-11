@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتب الإنجاز الإداري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6efe5;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-strong: #fff9f2;
+      --text: #1f2933;
+      --muted: #5f6c7b;
+      --accent: #0f766e;
+      --accent-strong: #115e59;
+      --accent-soft: #d9f3ed;
+      --highlight: #c97b32;
+      --line: rgba(31, 41, 51, 0.1);
+      --shadow: 0 24px 80px rgba(41, 50, 65, 0.14);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(201, 123, 50, 0.2), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(15, 118, 110, 0.18), transparent 34%),
+        linear-gradient(135deg, #f9f4ec 0%, #f1e6d7 42%, #eef7f5 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-shell {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 22px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      border-radius: 999px;
+      box-shadow: 0 10px 40px rgba(60, 72, 88, 0.08);
+      position: sticky;
+      top: 18px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--highlight));
+      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .cta-link {
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-top: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .panel,
+    .service-card,
+    .feature-card,
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-card {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.18), transparent 72%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-copy {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #fff;
+      box-shadow: 0 16px 32px rgba(17, 94, 89, 0.24);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(31, 41, 51, 0.06);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--accent-strong);
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .panel {
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .panel-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--surface-strong);
+      border: 1px solid rgba(31, 41, 51, 0.08);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.8;
+    }
+
+    .services-grid,
+    .features-grid,
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .features-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .service-card,
+    .feature-card,
+    .contact-card {
+      padding: 26px;
+    }
+
+    .icon-chip {
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(201, 123, 50, 0.16));
+      color: var(--accent-strong);
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3,
+    .feature-card h3,
+    .contact-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p,
+    .feature-card p,
+    .contact-card p,
+    .contact-card li,
+    .timeline li {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 0.96rem;
+    }
+
+    .service-card ul,
+    .contact-card ul,
+    .timeline {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .service-card li,
+    .timeline li {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(31, 41, 51, 0.06);
+    }
+
+    .contact-card strong {
+      color: var(--accent-strong);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(31, 41, 51, 0.12);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font: inherit;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-bottom: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .contact-grid,
+      .services-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-shell {
+        width: min(100% - 20px, 1160px);
+      }
+
+      .topbar {
+        border-radius: 28px;
+        padding: 18px;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-card,
+      .panel,
+      .service-card,
+      .feature-card,
+      .contact-card {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 2.3rem;
+      }
+
+      .section-header {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">م</div>
+        <span>مكتب الإنجاز الإداري</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">الخدمات</a>
+        <a href="#features">لماذا نحن</a>
+        <a href="#contact">تواصل معنا</a>
+        <a class="cta-link" href="#contact">اطلب خدمتك</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">حلول مكتبية سريعة ومنظمة</div>
+          <h1>كل ما تحتاجه لأعمال الوثائق والنسخ والإدارة في صفحة واحدة</h1>
+          <p class="hero-copy">
+            نقدم خدمات احترافية للأفراد والشركات تشمل تحرير الوثائق، تنسيق الملفات، النسخ والطباعة،
+            إعداد الطلبات الإدارية، وكتابة المراسلات الرسمية بأسلوب واضح وسريع يوفّر عليك الوقت والجهد.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#services">استكشف الخدمات</a>
+            <a class="button button-secondary" href="#contact">احجز الآن</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>+1200</strong>
+              <span>وثيقة تم تجهيزها باحتراف</span>
+            </div>
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>استقبال الطلبات والاستفسارات</span>
+            </div>
+            <div class="stat">
+              <strong>دقة عالية</strong>
+              <span>تنسيق لغوي وإداري منظم</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="section-header">
+            <div>
+              <h2>كيف نساعدك؟</h2>
+              <p>نرافقك من أول مسودة حتى النسخة النهائية الجاهزة للتسليم أو الطباعة.</p>
+            </div>
+          </div>
+          <div class="panel-grid">
+            <div class="mini-card">
+              <strong>تحرير وصياغة</strong>
+              <p>كتابة الرسائل، العقود، الطلبات، السيرة الذاتية، والتقارير بلغة مرتبة ومهنية.</p>
+            </div>
+            <div class="mini-card">
+              <strong>نسخ وطباعة</strong>
+              <p>خدمات نسخ، إدخال بيانات، وتجهيز ملفات للطباعة بأحجام وتنسيقات مختلفة.</p>
+            </div>
+            <div class="mini-card">
+              <strong>معاملات إدارية</strong>
+              <p>مساعدة في إعداد الملفات الإدارية وترتيب النماذج والمرفقات بشكل واضح وسلس.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-header">
+          <div>
+            <h2>الخدمات الرئيسية</h2>
+            <p>واجهة منظمة تبرز طبيعة العمل المكتبي وتشرح بشكل سريع ما يمكن إنجازه للعميل.</p>
+          </div>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon-chip">01</div>
+            <h3>تحرير الوثائق والملفات</h3>
+            <p>إعداد النصوص العربية بشكل احترافي مع التدقيق، تنسيق الفقرات، وترتيب الصفحات لتصبح جاهزة للطباعة أو الإرسال.</p>
+            <ul>
+              <li>تقارير وسير ذاتية</li>
+              <li>رسائل إدارية ومراسلات</li>
+              <li>ملفات Word و PDF منظمة</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-chip">02</div>
+            <h3>النسخ والطباعة والإدخال</h3>
+            <p>خدمات نسخ المستندات وإدخال البيانات بسرعة مع المحافظة على دقة المحتوى وترتيبه داخل الجداول والصفحات.</p>
+            <ul>
+              <li>إدخال بيانات وقوائم</li>
+              <li>نسخ نصوص من صور أو أوراق</li>
+              <li>تجهيز ملفات للطباعة</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="icon-chip">03</div>
+            <h3>خدمات إدارية مساندة</h3>
+            <p>تنسيق الطلبات والوثائق المرتبطة بالإدارة وتقديمها بطريقة واضحة تساعد على سرعة الإنجاز وتقليل الأخطاء.</p>
+            <ul>
+              <li>طلبات رسمية وإفادات</li>
+              <li>ترتيب مرفقات ومعاملات</li>
+              <li>نماذج إدارية جاهزة للتعبئة</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-header">
+          <div>
+            <h2>لماذا يختارنا العملاء؟</h2>
+            <p>التركيز هنا على الثقة والسرعة والوضوح، وهي أهم عناصر أي خدمة مكتبية ناجحة.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-chip">سرعة</div>
+            <h3>إنجاز سريع ومنظم</h3>
+            <p>نلتزم بإخراج العمل في وقت مناسب دون التضحية بجودة التنسيق أو دقة المعلومات.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip">دقة</div>
+            <h3>تنسيق احترافي</h3>
+            <p>كل ملف يمر بمراجعة شكلية ونصية ليظهر بمستوى مهني مناسب للاستخدام الرسمي.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip">ثقة</div>
+            <h3>خصوصية واهتمام</h3>
+            <p>نتعامل مع الوثائق والبيانات بعناية، مع أسلوب عمل واضح يطمئن العميل من البداية للنهاية.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="section-header">
+          <div>
+            <h2>اطلب خدمتك الآن</h2>
+            <p>يمكن استخدام هذا القسم لاستقبال الاستفسارات أو بيانات الطلب الأولية من العملاء.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>معلومات التواصل</h3>
+            <p>خصص هذه البيانات لاحقاً برقم الهاتف، البريد الإلكتروني، أو عنوان المكتب الفعلي.</p>
+            <ul>
+              <li><strong>الهاتف:</strong> 00 00 00 00 00</li>
+              <li><strong>البريد:</strong> info@office-services.com</li>
+              <li><strong>العنوان:</strong> أضف عنوان المكتب هنا</li>
+            </ul>
+            <ul class="timeline">
+              <li>استقبال طلبك</li>
+              <li>مراجعة نوع الخدمة المطلوبة</li>
+              <li>التسليم بعد التنسيق والتجهيز</li>
+            </ul>
+          </article>
+
+          <article class="contact-card">
+            <h3>نموذج طلب سريع</h3>
+            <form class="contact-form">
+              <div class="field">
+                <label for="name">الاسم الكامل</label>
+                <input id="name" type="text" placeholder="اكتب اسمك">
+              </div>
+              <div class="field">
+                <label for="phone">رقم الهاتف</label>
+                <input id="phone" type="tel" placeholder="أدخل رقم الهاتف">
+              </div>
+              <div class="field">
+                <label for="service">نوع الخدمة</label>
+                <input id="service" type="text" placeholder="مثال: تحرير وثيقة أو طلب إداري">
+              </div>
+              <div class="field">
+                <label for="message">تفاصيل الطلب</label>
+                <textarea id="message" placeholder="اكتب تفاصيل مختصرة عن الملف أو الخدمة المطلوبة"></textarea>
+              </div>
+              <button class="button button-primary" type="submit">إرسال الطلب</button>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      صفحة تعريفية قابلة للتعديل لتناسب أي مكتب خدمات إدارية أو تحرير وثائق.
+    </footer>
+  </div>
+</body>
+</html>
